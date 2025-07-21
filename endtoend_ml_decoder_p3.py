@@ -90,7 +90,7 @@ def train_dual_decoder(train_distances, test_distances, rounds=5, shots_train=30
         X_test, y_test, n_test = generate_dual_logical_dataset(d, rounds, shots_test, noise)
         padded = pad_input(X_test, max_len)
         if padded is None:
-            print(f"⚠️ Skipping d={d}: input length {n_test} > model input size {max_len}")
+            print(f"!! Skipping d={d}: input length {n_test} > model input size {max_len}")
             continue
         y_pred = (model.predict(padded) > 0.5).astype(np.uint8)
 
@@ -102,7 +102,7 @@ def train_dual_decoder(train_distances, test_distances, rounds=5, shots_train=30
         mwpm_z_fail.append(np.mean(y_test[:, 1]))
         dvals.append(d)
 
-        print(f"\n🎯 d={d}")
+        print(f"\n d={d}")
         print(f"  Logical X failure: ML={fx:.4f}, MWPM={mwpm_x_fail[-1]:.4f}")
         print(f"  Logical Z failure: ML={fz:.4f}, MWPM={mwpm_z_fail[-1]:.4f}")
 
@@ -121,7 +121,7 @@ def train_dual_decoder(train_distances, test_distances, rounds=5, shots_train=30
         plt.tight_layout()
         plt.show()
     else:
-        print("❌ No valid test distances to evaluate or plot.")
+        print(" No valid test distances to evaluate or plot.")
 
     return model
 
