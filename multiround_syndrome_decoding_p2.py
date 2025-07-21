@@ -56,7 +56,7 @@ def save_multi_round_dataset(X, y, distance, rounds):
     os.makedirs("qec_multiround", exist_ok=True)
     np.save(f"qec_multiround/X_d{distance}_r{rounds}.npy", X)
     np.save(f"qec_multiround/y_d{distance}_r{rounds}.npy", y)
-    print(f"✅ Saved: X shape {X.shape}, y shape {y.shape}")
+    print(f"Saved: X shape {X.shape}, y shape {y.shape}")
 
 if __name__ == "__main__":
     distance = 3
@@ -101,7 +101,7 @@ y_pred = model.predict(X_test)
 
 # Evaluate
 acc = accuracy_score(y_test, y_pred)
-print(f"\n✅ Accuracy: {acc:.4f}")
+print(f"\n Accuracy: {acc:.4f}")
 print(classification_report(y_test, y_pred, digits=3))
 
 # Optional: Plot distribution
@@ -179,7 +179,7 @@ history = model.fit(
 y_pred = (model.predict(X_test) > 0.5).astype("int32").flatten()
 acc = accuracy_score(y_test, y_pred)
 
-print(f"\n✅ CNN Accuracy: {acc:.4f}")
+print(f"\n CNN Accuracy: {acc:.4f}")
 print(classification_report(y_test, y_pred, digits=3))
 
 #------------------------------------------------------------------------------------------------------------------------------------
@@ -213,7 +213,7 @@ y = y[idx]
 # Loop over round truncations
 # -------------------------------
 for r in rounds_to_try:
-    print(f"\n🌀 Using first {r} rounds")
+    print(f"\n Using first {r} rounds")
 
     X_trunc = X[:, :r, :]  # truncate time axis
     X_train, X_test, y_train, y_test = train_test_split(
@@ -247,7 +247,7 @@ for r in rounds_to_try:
     acc = accuracy_score(y_test, y_pred)
     results.append((r, acc))
 
-    print(f"✅ Accuracy (first {r} rounds): {acc:.4f}")
+    print(f" Accuracy (first {r} rounds): {acc:.4f}")
     print(classification_report(y_test, y_pred, digits=3))
 
 # -------------------------------
